@@ -146,12 +146,18 @@ def xphate(
             'sample_name')
         dtypes = {'NA': 'avoid'}
         for col in columns:
-            dt = str(metadata[col].dtype)
-            if dt == 'object':
-                dtype = 'categorical'
-            else:
+            # dt = str(metadata[col].dtype)
+            # if dt == 'object':
+            #     dtype = 'categorical'
+            # else:
+            #     dtype = 'numerical'
+
+            if pd.api.types.is_numeric_dtype(metadata[col]):
                 dtype = 'numerical'
+            else:
+                dtype = 'categorical'
             dtypes[col] = dtype
+
         metadata = metadata.fillna('NA').stack().reset_index().rename(
             columns={'level_1': 'variable', 0: 'factor'})
         full_pds_meta = full_pds.drop(

@@ -17,14 +17,32 @@ def run_phate(fpo, fpo_3d, tab_norm, knn, decays, ts, n_jobs, make_3d, verbose):
     data_phates_3d = []
     if not knn:
         knn = 5
+    # for (decay, t) in itertools.product(*[decays, ts]):
+    #     if not decay:
+    #         decay = 15
+    #     if not t:
+    #         t = 'auto'
+    #     phate_op = phate.PHATE()
+    #     phate_op.set_params(
+    #         knn=knn, decay=decay, t=t, n_jobs=n_jobs, verbose=verbose)
+
+    phate_op, last_decay = None, None
     for (decay, t) in itertools.product(*[decays, ts]):
         if not decay:
             decay = 15
         if not t:
             t = 'auto'
-        phate_op = phate.PHATE()
-        phate_op.set_params(
-            knn=knn, decay=decay, t=t, n_jobs=n_jobs, verbose=verbose)
+        # same knn and decay: keep the operator, so that changing only `t`
+        # reuses the graph instead of rebuilding it
+        if phate_op is None or decay != last_decay:
+            phate_op = phate.PHATE(
+                knn=knn, decay=decay, t=t, n_jobs=n_jobs, verbose=verbose)
+            last_decay = decay
+        else:
+            phate_op.set_params(t=t)
+        if phate_op.n_components != 2:
+            phate_op.set_params(n_components=2)
+
         phate_fit = phate_op.fit_transform(tab_norm)
         data_phate = pd.DataFrame(phate_fit, columns=['PHATE1', 'PHATE2'])
         data_phate['knn'] = knn

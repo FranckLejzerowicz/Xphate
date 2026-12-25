@@ -12,6 +12,7 @@ import pandas as pd
 def get_param(p_param, param, suffix):
     param_step = None
     param_range = [None]
+    p_param = p_param or ()   # new
     if len(p_param) == 3:
         param_step = p_param[-1]
         param_range = range(p_param[0], (p_param[1] + 1), param_step)
