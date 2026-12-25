@@ -140,7 +140,7 @@ def selectors_figure(text, o_html, full_pds):
 
 
 def make_figure(i_table, i_res, o_html, full_pds, ts, ts_step,
-                decays, decays_step, knns, knns_step, clusters, separate):
+                decays, decays_step, knns, knns_step, clusters):
     # the parameter values are now read from the data itself (this also
     # works with `--i-res`); ts/decays/knns are kept for compatibility
     if not clusters and 'variable' in full_pds.columns:
@@ -151,13 +151,7 @@ def make_figure(i_table, i_res, o_html, full_pds, ts, ts_step,
     if i_res:
         text = 'PHATE for pre-computed table "%s"' % i_res
 
-    if separate:
-        for values, subset in full_pds.groupby(list(PARAMS)):
-            suffix = '-'.join('%s%s' % x for x in zip(PARAMS, values))
-            selectors_figure(
-                text, o_html.replace('.html', '_%s.html' % suffix), subset)
-    else:
-        selectors_figure(text, o_html, full_pds)
+    selectors_figure(text, o_html, full_pds)
 
 
 

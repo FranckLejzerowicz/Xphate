@@ -85,9 +85,6 @@ from Xphate import __version__
     "--clusters/--no-clusters", default=False
 )
 @click.option(
-    "--separate/--no-separate", default=False
-)
-@click.option(
     "--make_3d/--no-make_3d", default=True
 )
 @click.option(
@@ -111,7 +108,6 @@ def standalone_xphate(
         p_knns,
         p_cpus,
         clusters,
-        separate,
         make_3d,
         verbose
 ):
@@ -133,7 +129,6 @@ def standalone_xphate(
         p_knns,
         p_cpus,
         clusters,
-        separate,
         make_3d,
         verbose
     )
